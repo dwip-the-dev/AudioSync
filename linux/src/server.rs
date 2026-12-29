@@ -77,7 +77,7 @@ fn handle_client(mut stream: TcpStream, addr: String, state: SharedState) {
     let mut device_name = addr.clone();
     // initial welcome
     {
-        let msg = ServerMsg::Welcome { name: hostname::get().unwrap_or_default().to_string_lossy().to_string(), version: "0.1.0".into() };
+        let msg = ServerMsg::Welcome { name: hostname::get().unwrap_or_default().to_string_lossy().to_string(), version: "1.0.0".into() };
         let mut s = stream.try_clone().unwrap();
         let _ = writeln!(s, "{}", serde_json::to_string(&msg).unwrap());
     }

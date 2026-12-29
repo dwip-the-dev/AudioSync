@@ -23,7 +23,7 @@ pub fn broadcast_loop(stop: crossbeam_channel::Receiver<()>, name: String) {
     let dest = SocketAddr::V4(SocketAddrV4::new(Ipv4Addr::BROADCAST, DISCOVERY_PORT));
     let ip = local_ip();
     let payload = format!(
-        r#"{{"type":"announce","name":"{}","ip":"{}","port":{},"version":"0.1.0"}}"#,
+        r#"{{"type":"announce","name":"{}","ip":"{}","port":{},"version":"1.0.0"}}"#,
         name, ip, crate::protocol::CONTROL_PORT
     );
     while stop.try_recv().is_err() {

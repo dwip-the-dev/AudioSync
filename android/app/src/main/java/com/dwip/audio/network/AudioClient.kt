@@ -30,7 +30,7 @@ class AudioClient {
             socket = s
             val out = PrintWriter(s.getOutputStream(), true)
             val reader = BufferedReader(InputStreamReader(s.getInputStream()))
-            out.println(JSONObject().put("type", "Hello").put("device", android.os.Build.MODEL).put("app_version", "0.1.0").toString())
+            out.println(JSONObject().put("type", "Hello").put("device", android.os.Build.MODEL).put("app_version", "1.0.0").toString())
             out.println(JSONObject().put("type", "Start").put("quality", quality.wire).toString())
 
             // read format line
