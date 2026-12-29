@@ -71,4 +71,3 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         super.onCleared()
     }
 }
-EOF

@@ -7,4 +7,3 @@ data class AudioFormatSpec(
     val float: Boolean,
     val frameMs: Int
 )
-EOF

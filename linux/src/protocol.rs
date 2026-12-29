@@ -79,4 +79,3 @@ pub struct FrameHeader {
     pub timestamp_us: u64,
     pub payload_len: u32,
 }
-EOF

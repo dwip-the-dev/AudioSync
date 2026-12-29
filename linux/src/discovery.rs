@@ -1,5 +1,5 @@
 use crate::protocol::DISCOVERY_PORT;
-use socket2::{Domain, Protocol, Socket, Type};
+use socket2::{Domain, Protocol, SockAddr, Socket, Type};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::time::Duration;
 
@@ -27,8 +27,8 @@ pub fn broadcast_loop(stop: crossbeam_channel::Receiver<()>, name: String) {
         name, ip, crate::protocol::CONTROL_PORT
     );
     while stop.try_recv().is_err() {
-        let _ = socket.send_to(payload.as_bytes(), &dest);
+        let dest_sa = SockAddr::from(dest);
+        let _ = socket.send_to(payload.as_bytes(), &dest_sa);
         std::thread::sleep(Duration::from_secs(1));
     }
 }
-EOF

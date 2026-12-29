@@ -168,8 +168,6 @@ fn handle_client(mut stream: TcpStream, addr: String, state: SharedState) {
                     seq = seq.wrapping_add(1);
                 }
                 handle.stop.store(true, std::sync::atomic::Ordering::Relaxed);
-                // drain
-                let _ = (tx, rx);
             }
             ControlMsg::Stop => {
                 state.lock().unwrap().log(format!("stop from {}", addr));
@@ -185,4 +183,3 @@ fn handle_client(mut stream: TcpStream, addr: String, state: SharedState) {
     state.lock().unwrap().clients.retain(|c| c.addr != addr);
     state.lock().unwrap().log(format!("client disconnected: {}", addr));
 }
-EOF

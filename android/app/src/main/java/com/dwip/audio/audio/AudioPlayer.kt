@@ -76,4 +76,3 @@ class AudioPlayer {
         queue.clear()
     }
 }
-EOF

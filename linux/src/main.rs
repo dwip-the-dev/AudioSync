@@ -32,41 +32,38 @@ impl AudioSyncApp {
 }
 
 impl eframe::App for AudioSyncApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // sync quality from UI to state if changed? state quality set on client start; keep
-        egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("AudioSync — PC Audio to Phone");
-            ui.label("Run this app, open AudioSync on your phone, tap your PC.");
-            ui.separator();
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        ui.heading("AudioSync — PC Audio to Phone");
+        ui.label("Run this app, open AudioSync on your phone, tap your PC.");
+        ui.separator();
 
-            let st = self.state.lock().unwrap();
-            ui.label(format!("Server: {}", if st.running { "running" } else { "stopped" }));
-            ui.label(format!("Connected clients: {}", st.clients.len()));
-            for c in &st.clients {
-                ui.label(format!("  • {} ({})", c.device, c.addr));
-            }
-            ui.label(format!("Level: {:.3}", st.level));
-            ui.separator();
-            ui.label("Quality (used for new streams):");
-            egui::ComboBox::from_label("Quality")
-                .selected_text(self.quality.name())
-                .show_ui(ui, |ui| {
-                    for q in Quality::all() {
-                        ui.selectable_value(&mut self.quality, *q, q.name());
-                    }
-                });
-            // push selected quality to state default
-            self.state.lock().unwrap().quality = self.quality;
-
-            ui.separator();
-            ui.label("Logs:");
-            egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
-                for l in &st.logs {
-                    ui.label(l);
+        let st = self.state.lock().unwrap();
+        ui.label(format!("Server: {}", if st.running { "running" } else { "stopped" }));
+        ui.label(format!("Connected clients: {}", st.clients.len()));
+        for c in &st.clients {
+            ui.label(format!("  • {} ({})", c.device, c.addr));
+        }
+        ui.label(format!("Level: {:.3}", st.level));
+        ui.separator();
+        ui.label("Quality (used for new streams):");
+        egui::ComboBox::from_label("Quality")
+            .selected_text(self.quality.name())
+            .show_ui(ui, |ui| {
+                for q in Quality::all() {
+                    ui.selectable_value(&mut self.quality, *q, q.name());
                 }
             });
+        // push selected quality to state default
+        self.state.lock().unwrap().quality = self.quality;
+
+        ui.separator();
+        ui.label("Logs:");
+        egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
+            for l in &st.logs {
+                ui.label(l);
+            }
         });
-        ctx.request_repaint_after(std::time::Duration::from_millis(200));
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(200));
     }
 }
 
@@ -80,5 +77,3 @@ fn main() -> eframe::Result<()> {
         Box::new(|cc| Ok(Box::new(AudioSyncApp::new(cc, state)))),
     )
 }
-EOF
-echo done

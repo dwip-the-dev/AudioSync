@@ -142,4 +142,3 @@ fun AudioSyncApp(vm: MainViewModel = viewModel()) {
         }
     }
 }
-EOF

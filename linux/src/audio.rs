@@ -18,10 +18,10 @@ pub fn start_capture(
     let stop = Arc::new(AtomicBool::new(false));
     let stop_clone = stop.clone();
     std::thread::spawn(move || {
-        let format = if quality.float() { Format::F32NE } else { Format::S16NE };
+        let format = if quality.float() { Format::F32le } else { Format::S16le };
         let spec = Spec {
             format,
-            channels: quality.channels(),
+            channels: quality.channels() as u8,
             rate: quality.sample_rate(),
         };
         if !spec.is_valid() {
@@ -85,4 +85,3 @@ pub fn start_capture(
     });
     CaptureHandle { stop }
 }
-EOF

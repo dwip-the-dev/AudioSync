@@ -6,4 +6,3 @@ data class DiscoveredPc(
     val port: Int = 45455,
     val version: String = ""
 )
-EOF

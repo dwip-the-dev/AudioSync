@@ -17,4 +17,3 @@ object PlaybackStateHolder {
     fun update(block: (PlaybackState) -> PlaybackState) { _state.value = block(_state.value) }
     fun reset() { _state.value = PlaybackState() }
 }
-EOF

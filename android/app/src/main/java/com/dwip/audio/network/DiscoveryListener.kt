@@ -42,4 +42,3 @@ class DiscoveryListener {
         awaitClose { socket.close() }
     }.flowOn(Dispatchers.IO)
 }
-EOF

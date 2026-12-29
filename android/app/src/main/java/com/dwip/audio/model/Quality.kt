@@ -11,4 +11,3 @@ enum class Quality(val wire: String, val label: String) {
         fun fromWire(s: String): Quality = entries.firstOrNull { it.wire.equals(s, true) } ?: HIGH
     }
 }
-EOF

@@ -14,8 +14,6 @@ import com.dwip.audio.audio.AudioPlayer
 import com.dwip.audio.model.DiscoveredPc
 import com.dwip.audio.model.Quality
 import com.dwip.audio.network.AudioClient
-import com.dwip.audio.model.Quality
-import com.dwip.audio.network.AudioClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -143,4 +141,3 @@ class PlaybackService : Service() {
         }
     }
 }
-EOF
